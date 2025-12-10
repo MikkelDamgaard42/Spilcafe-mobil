@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Alle spil Vestergade</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/oversigt.css">
+
+  <!-- JS -->
+  <script defer src="js/oversigt.js"></script>
+
+  <!-- Font: Afacad -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- =========================
+       TABBAR (BUND)
+  ========================= -->
+  <nav class="tabbar" aria-label="Primær navigation">
+    <ul class="tabrow" role="list">
+      <li>
+        <a class="tab" href="#">
+          <img src="assets/images/profil.png" alt="">
+          <span>Profil</span>
+        </a>
+      </li>
+
+      <li>
+        <a class="tab" href="#">
+          <img src="assets/images/book.png" alt="">
+          <span>Book</span>
+        </a>
+      </li>
+
+      <li>
+        <a class="tab tab--brand" href="#">
+          <img src="assets/images/logoloading.png" alt="Logo">
+        </a>
+      </li>
+
+      <li>
+        <a class="tab" href="#">
+          <img src="assets/images/udforsk.png" alt="">
+          <span>Udforsk</span>
+        </a>
+      </li>
+
+      <li>
+        <a class="tab" href="oversigt.html">
+          <img src="assets/images/spiloversigt.png" alt="">
+          <span>Spiloversigt</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- =========================
+       SIDEINDHOLD
+  ========================= -->
+  <main class="screen" id="games">
+
+    <!-- =========================
+         TOPBAR
+    ========================= -->
+    <header class="appbar" aria-label="Topnavigation">
+      <button class="icon-btn" id="btnBack" type="button" aria-label="Tilbage">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M15 19L8 12L15 5" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="9" y1="12" x2="20" y2="12" stroke="#111" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <h1>FIND DIT SPIL PÅ VESTERGADE!</h1>
+
+      <div class="appbar__right">
+        <button class="icon-btn" id="btnSearch" type="button" aria-label="Søg">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" stroke="#111" stroke-width="2"/>
+            <path d="M20 20L17 17" stroke="#111" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+
+        <input
+          id="searchInput"
+          class="appbar-search"
+          type="search"
+          placeholder="Søg spil…"
+          aria-label="Søg spil"
+          style="display:none;"
+        >
+
+        <a class="icon-btn" id="btnFavs" href="favorites.html" aria-label="Favoritter">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 21s-6.5-4-8.5-7.5C1.6 10 3.2 6 7 6c2.1 0 3.3 1.2 5 3 1.7-1.8 2.9-3 5-3 3.8 0 5.4 4 3.5 7.5S12 21 12 21z"
+              stroke="#111"
+              stroke-width="2"
+              fill="none"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </a>
+      </div>
+    </header>
+
+    <!-- =========================
+         FILTER-BAR
+    ========================= -->
+    <section class="filter-bar">
+      <button class="filter-btn" data-filter="varighed">Varighed</button>
+      <button class="filter-btn" data-filter="antal">Antal</button>
+      <button class="filter-btn" data-filter="genre">Genre</button>
+      <button class="filter-btn" data-filter="svaerhedsgrad">Sværhedsgrad</button>
+    </section>
+
+    <!-- =========================
+         FILTER-OPTIONS
+    ========================= -->
+    <section class="filter-options" id="varighed-options" style="display:none;">
+      <button class="option-btn" data-varighed="0-1 time">0–1 time</button>
+      <button class="option-btn" data-varighed="1-2 timer">1–2 timer</button>
+      <button class="option-btn" data-varighed="2-3 timer">2–3 timer</button>
+      <button class="option-btn" data-varighed="alle">Vis alle</button>
+    </section>
+
+    <section class="filter-options" id="antal-options" style="display:none;">
+      <button class="option-btn" data-antal="2-4">2–4</button>
+      <button class="option-btn" data-antal="4-8">4–8</button>
+      <button class="option-btn" data-antal="8+">8+</button>
+      <button class="option-btn" data-antal="alle">Vis alle</button>
+    </section>
+
+    <section class="filter-options" id="genre-options" style="display:none;">
+      <button class="option-btn" data-genre="familie">Familie</button>
+      <button class="option-btn" data-genre="party">Party</button>
+      <button class="option-btn" data-genre="strategi">Strategi</button>
+      <button class="option-btn" data-genre="kortspil">Kortspil</button>
+      <button class="option-btn" data-genre="alle">Vis alle</button>
+    </section>
+
+    <section class="filter-options" id="svaerhedsgrad-options" style="display:none;">
+      <button class="option-btn" data-svaerhedsgrad="let">Let</button>
+      <button class="option-btn" data-svaerhedsgrad="mellem">Mellem</button>
+      <button class="option-btn" data-svaerhedsgrad="svær">Svær</button>
+      <button class="option-btn" data-svaerhedsgrad="alle">Vis alle</button>
+    </section>
+
+    <!-- =========================
+         GAME GRID (VIGTIG!)
+    ========================= -->
+    <section class="game-grid">
+      <!-- Kort bliver genereret 100% via oversigt.js -->
+    </section>
+
+  </main>
+
+</body>
+</html>
+
